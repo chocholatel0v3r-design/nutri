@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlans - Smart Nutrition, Less Waste</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F4E1D2;
+            color: #2F4F4F;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2F4F4F;
+        }
+        .logo svg {
+            margin-right: 10px;
+        }
+        nav a {
+            color: #2F4F4F;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        nav a:hover {
+            color: #A8DADC;
+        }
+        .page {
+            display: none;
+            padding: 2rem 0;
+        }
+        .page.active {
+            display: block;
+        }
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        .btn {
+            background-color: #A8DADC;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2F4F4F;
+        }
+        .input-group {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .input-group input {
+            flex: 1;
+            max-width: 300px;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+        }
+        .input-group button {
+            border-radius: 0 5px 5px 0;
+        }
+        .highlight {
+            background-color: #A8DADC;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .highlight blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin: 0;
+        }
+        footer {
+            background-color: #2F4F4F;
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 4rem;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            nav .container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            nav a {
+                margin: 0.5rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="25" cy="25" r="25" fill="#A8DADC"/>
+                    <path d="M15 20 L20 15 L25 20 L30 15 L35 20" stroke="#2F4F4F" stroke-width="2" fill="none"/>
+                    <ellipse cx="20" cy="25" rx="2" ry="3" fill="#F4E1D2"/>
+                    <ellipse cx="30" cy="25" rx="2" ry="3" fill="#F4E1D2"/>
+                    <ellipse cx="25" cy="30" rx="3" ry="2" fill="#F4E1D2"/>
+                    <path d="M10 35 Q25 40 40 35" stroke="#2F4F4F" stroke-width="2" fill="none"/>
+                </svg>
+                NutriPlans
+            </div>
+            <div>
+                <a href="#home" onclick="showPage('home')">🏠 Home</a>
+                <a href="#input-bahan" onclick="showPage('input-bahan')">🥕 Input Bahan</a>
+                <a href="#resep" onclick="showPage('resep')">🍽 Resep</a>
+                <a href="#tips-penyimpanan" onclick="showPage('tips-penyimpanan')">💡 Tips Penyimpanan</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active fade-in">
+            <div class="card" style="margin-bottom: 3rem;">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&h=400&fit=crop" alt="Healthy food illustration">
+                <div class="card-content" style="text-align: center;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">💚 Selamat Datang di NutriPlans</h1>
+                    <p style="font-size: 1.2rem; line-height: 1.6;">
+                        NutriPlans hadir untuk membantu kamu mengatur bahan makanan di rumah, menciptakan resep sehat, dan mengurangi pemborosan. Karena gizi seimbang dimulai dari dapur kita sendiri 🌱.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Balanced nutrition">
+                    <div class="card-content">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">🥦</div>
+                        <h3>Apa itu Gizi Seimbang?</h3>
+                        <p>Gizi seimbang adalah asupan nutrisi yang tepat dari karbohidrat, protein, lemak, vitamin, dan mineral untuk menjaga kesehatan tubuh.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="Food insecurity">
+                    <div class="card-content">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">⚠️</div>
+                        <h3>Apa itu Food Insecurity?</h3>
+                        <p>Food insecurity adalah kondisi di mana individu atau keluarga tidak memiliki akses yang cukup terhadap makanan bergizi dan aman.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1556909114-4c36e03d6b3f?w=400&h=300&fit=crop" alt="Cooking healthy">
+                    <div class="card-content">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">💡</div>
+                        <h3>Bagaimana NutriPlans Membantu?</h3>
+                        <p>NutriPlans membantu Anda merencanakan bahan makanan, membuat resep sehat, dan memberikan tips penyimpanan untuk mencegah food insecurity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <blockquote>"Makan sehat bukan soal mahal, tapi soal perencanaan yang bijak." 🍽</blockquote>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn" onclick="showPage('input-bahan')">Mulai Perencanaan Nutrisi Anda</button>
+            </div>
+        </section>
+
+        <!-- Input Bahan Page -->
+        <section id="input-bahan" class="page fade-in">
+            <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">🥕 Input Bahan Makanan</h1>
+            
+            <div class="input-group">
+                <input type="text" id="bahan-input" placeholder="Masukkan nama bahan...">
+                <button onclick="tambahBahan()">➕ Add</button>
+            </div>
+
+            <div class="grid grid-4" id="daftar-bahan">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=200&h=150&fit=crop" alt="Beras">
+                    <div class="card-content" style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🍚</div>
+                        <h3>Beras</h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1509479100395-0b6c10c6db0a?w=200&h=150&fit=crop" alt="Telur">
+                    <div class="card-content" style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🥚</div>
+                        <h3>Telur</h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1582515073490-39981397c445?w=200&h=150&fit=crop" alt="Wortel">
+                    <div class="card-content" style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🥕</div>
+                        <h3>Wortel</h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=200&h=150&fit=crop" alt="Ayam">
+                    <div class="card-content" style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🍗</div>
+                        <h3>Ayam</h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=200&h=150&fit=crop" alt="Bayam">
+                    <div class="card-content" style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🥬</div>
+                        <h3>Bayam</h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1546470427-e9b3c1e1f6b8?w=200&h=150&fit=crop" alt="Tomat">
+                    <div class="card-content" style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🍅</div>
+                        <h3>Tomat</h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=200&h=150&fit=crop" alt="Ikan">
+                    <div class="card-content" style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🐟</div>
+                        <h3>Ikan</h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=200&h=150&fit=crop" alt="Kentang">
+                    <div class="card-content" style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🥔</div>
+                        <h3>Kentang</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resep Page -->
+        <section id="resep" class="page fade-in">
+            <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">🍽 Rekomendasi Resep Sehat</h1>
+            
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop" alt="Nasi Goreng Kampung">
+                    <div class="card-content">
+                        <h3>Nasi Goreng Kampung</h3>
+                        <p><strong>🔥 450 kalori</strong></p>
+                        <p><strong>🍞 Karbohidrat:</strong> 60g | <strong>🍗 Protein:</strong> 15g | <strong>🧈 Lemak:</strong> 12g</p>
+                        <p><strong>🧺 Bahan:</strong> Nasi, Telur, Sayuran, Bumbu</p>
+                        <p><strong>👨‍🍳 Langkah:</strong> Panaskan minyak, Tumis bumbu, Masukkan nasi dan telur, Sajikan</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=300&fit=crop" alt="Salad Tuna Sehat">
+                    <div class="card-content">
+                        <h3>Salad Tuna Sehat</h3>
+                        <p><strong>🔥 320 kalori</strong></p>
+                        <p><strong>🍞 Karbohidrat:</strong> 25g | <strong>🍗 Protein:</strong> 30g | <strong>🧈 Lemak:</strong> 15g</p>
+                        <p><strong>🧺 Bahan:</strong> Tuna, Sayuran hijau, Tomat, Minyak zaitun</p>
+                        <p><strong>👨‍🍳 Langkah:</strong> Cuci sayuran, Potong bahan, Campur dengan tuna, Beri dressing</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop" alt="Sop Ayam Segar">
+                    <div class="card-content">
+                        <h3>Sop Ayam Segar</h3>
+                        <p><strong>🔥 280 kalori</strong></p>
+                        <p><strong>🍞 Karbohidrat:</strong> 20g | <strong>🍗 Protein:</strong> 25g | <strong>🧈 Lemak:</strong> 8g</p>
+                        <p><strong>🧺 Bahan:</strong> Ayam, Wortel, Kentang, Bumbu sop</p>
+                        <p><strong>👨‍🍳 Langkah:</strong> Rebus ayam, Masukkan sayuran, Tambahkan bumbu, Sajikan panas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Penyimpanan Page -->
+        <section id="tips-penyimpanan" class="page fade-in">
+            <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">💡 Tips Penyimpanan Bahan Makanan</h1>
+            
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="Refrigerated storage">
+                    <div class="card-content">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">🧊</div>
+                        <h3>Bahan Disimpan di Kulkas</h3>
+                        <p>Sayuran hijau, daging, ikan, dan produk susu sebaiknya disimpan di kulkas pada suhu 4°C untuk
